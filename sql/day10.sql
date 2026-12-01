@@ -30,9 +30,30 @@
 --                             where payment.customer_id = 1)
 -- order by payment_count desc;
 
-SELECT MAX(total) AS max_total_amount
-FROM (
-         SELECT SUM(amount) AS total
-         FROM payment
-         GROUP BY customer_id
-     );
+-- SELECT MAX(total) AS max_total_amount
+-- FROM (
+--          SELECT SUM(amount) AS total
+--          FROM payment
+--          GROUP BY customer_id
+--      );
+--
+-- select customer_id, amount
+-- from payment
+-- where amount = (select max(amount) from payment);
+--
+-- select first_name, amount
+-- from payment
+-- join customer on payment.customer_id = customer.customer_id
+-- where amount = (select max(amount) from payment);
+--
+-- with avg_amount as(
+--     select customer_id, avg(amount) as value
+--     from payment
+--     group by customer_id
+-- )
+--
+-- select first_name, amount
+-- from payment p
+-- join customer c on c.customer_id = p.customer_id
+-- join avg_amount av on av.customer_id = p.customer_id
+-- where p.amount > av.value;
