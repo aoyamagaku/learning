@@ -1,0 +1,44 @@
+-- select payment_id, customer_id, amount
+-- from payment
+-- where amount < (select avg(amount) from payment)
+-- order by amount asc;
+--
+-- SELECT payment_id, amount,
+--        (SELECT AVG(amount) FROM payment) AS avg_amount
+-- FROM payment;
+--
+-- select customer_id, count(payment_id) as payment_count
+-- from payment
+-- group by customer_id
+-- having count(payment_id) > (select count(customer_id)
+--                             from payment
+--                             where customer_id = 5)
+-- order by payment_count desc;
+--
+-- select customer_id, sum(amount) as total_amount
+-- from payment
+-- group by customer_id
+-- having sum(amount) > (select sum(amount)
+--                  from payment
+--                  where customer_id = 10)
+-- order by total_amount desc;
+--
+-- 1. Найди длительность фильма с film_id = 10.
+-- 2. Для каждого возрастного рейтинга (rating) посчитай среднюю длительность фильмов.
+-- 3. Оставь только рейтинги, у которых средняя длительность больше длительности фильма №10.
+-- Используй таблицу film.
+-- Столбец	Описание
+-- rating	Возрастной рейтинг
+-- avg_length	Средняя длительность фильмов
+--
+-- Отсортируй по avg_length по убыванию.
+--
+-- Используй один подзапрос в HAVING.
+
+-- select rating, avg(length) as avg_length
+-- from film
+-- group by rating
+-- having avg(length) > (select length
+--                       from film
+--                       where film_id = 10)
+-- order by avg_length desc;
