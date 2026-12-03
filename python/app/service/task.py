@@ -15,8 +15,16 @@ class TaskService:
                 for product in products_orm]
 
     def create_task(self, product: ProductCreate) -> ProductSchema:
-        self.task_repository.create(title=product.title, price=product.price)
+        new_product = self.task_repository.create(title=product.title, price=product.price)
+
         self.db.commit()
+
+        return ProductSchema(
+            id=new_product.id,
+            title=new_product.title,
+            price=new_product.price,
+            in_stock=new_product.in_stock
+        )
 
     def update_task(self, product: ProductUpdate) -> ProductSchema:
         pass
