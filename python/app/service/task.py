@@ -1,5 +1,7 @@
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
+from main import update_products
 from repositories.task import TaskRepository
 from schemas.task import ProductSchema, ProductCreate, ProductUpdate
 
@@ -26,5 +28,24 @@ class TaskService:
             in_stock=new_product.in_stock
         )
 
-    def update_task(self, product: ProductUpdate) -> ProductSchema:
-        pass
+    def update_task(self, product_id: str, product: ProductUpdate) -> ProductSchema:
+        product_db = self.task_repository.get_by_id(product_id)
+
+        if product_db is None:
+            raise HTTPException(status_code=404)
+
+        if product.title is not None:
+            product_db.title = product.title
+        if product.price is not None:
+            product_db.price = product.price
+        if product.in_stock is not None:
+            product_db.in_stock = product.in_stock
+
+        self.db.commit()
+
+        return ProductSchema(
+            id=product_db.id,
+            title=product_db.title,
+            price=product_db.price,
+            in_stock=product_db.in_stock
+        )

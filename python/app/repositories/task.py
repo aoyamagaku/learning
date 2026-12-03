@@ -18,5 +18,4 @@ class TaskRepository:
     def create(self, title: str, price: int) -> ProductORM:
         new_product = ProductORM(title=title, price=price)
         self.db.add(new_product)
-        self.db.commit()
         return new_product
