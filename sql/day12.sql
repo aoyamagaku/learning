@@ -1,0 +1,36 @@
+-- select film_id, title, length
+-- from film
+-- where length > (select length
+--                  from film
+--                  where film_id = 20)
+-- order by length desc;
+-- select customer_id, count(payment_id) as payment_count
+-- from payment
+-- group by customer_id
+-- having count(payment_id) > (select count(payment_id)
+--                             from payment
+--                             where customer_id = 20)
+-- order by payment_count desc;
+
+-- select max(payment_count) AS max_payment_count
+-- from (select customer_id ,count(payment_id) as payment_count
+--       from payment
+--       group by customer_id)
+--
+-- select avg(total) as avg_total_amount
+-- from (select sum(amount) as total
+--       from payment
+--       group by customer_id);
+--
+-- select min(payment_count) AS min_payment_count
+-- from (select count(payment_id) as payment_count
+--       from payment
+--       group by customer_id);
+
+-- SELECT customer_id, SUM(amount) AS total_amount
+-- FROM payment
+-- GROUP BY customer_id
+-- HAVING SUM(amount) > (
+--     SELECT avg(total_amount) as avg_amount
+--     FROM (SELECT sum(amount) as total_amount FROM payment GROUP BY customer_id) as total)
+-- ORDER BY total_amount DESC;
