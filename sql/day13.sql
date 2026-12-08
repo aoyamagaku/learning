@@ -1,0 +1,156 @@
+-- select customer_id, sum(amount) as total_amount
+-- from payment
+-- group by customer_id
+-- having sum(amount) < (select sum(amount)
+--                  from payment
+--                  where customer_id = 15)
+-- order by total_amount;
+-- SELECT customer_id, COUNT(payment_id) AS payment_count
+-- FROM payment
+-- GROUP BY customer_id
+-- HAVING COUNT(payment_id) > (
+--     SELECT AVG(payment_count)
+--     FROM (
+--              SELECT COUNT(payment_id) AS payment_count
+--              FROM payment
+--              GROUP BY customer_id
+--          )
+-- )
+-- ORDER BY payment_count DESC;
+-- select customer_id, count(rental_id) as rental_count
+-- from rental
+-- group by customer_id
+-- having count(rental_id) < (select avg(rental_count)
+--                            from (select count(rental_id) as rental_count
+--                                  from rental
+--                                  group by customer_id))
+-- order by rental_count asc;
+-- SELECT customer_id, COUNT(payment_id) AS payment_count
+-- FROM payment
+-- GROUP BY customer_id
+-- HAVING COUNT(payment_id) > (
+--     SELECT AVG(payments_per_customer)
+--     FROM (
+--              SELECT COUNT(payment_id) AS payments_per_customer
+--              FROM payment
+--              GROUP BY customer_id
+--          )
+-- );
+-- select customer_id, sum(amount) as total_spent
+-- from payment
+-- group by customer_id
+-- having sum(amount) > (
+--     select avg(spent_per_customer)
+--     from (
+--             select sum(amount) as spent_per_customer
+--             from payment
+--             group by customer_id
+--             )
+--     );
+--
+-- SELECT f.film_id, title, COUNT(rental_id) AS rental_count
+-- FROM inventory
+--          JOIN rental ON rental.inventory_id = inventory.inventory_id
+--          JOIN film f ON f.film_id = inventory.film_id
+-- GROUP BY f.film_id
+-- HAVING COUNT(rental_id) < (
+--     SELECT AVG(rentals_per_film)
+--     FROM (
+--              SELECT COUNT(rental_id) AS rentals_per_film
+--              FROM inventory
+--                       JOIN rental ON rental.inventory_id = inventory.inventory_id
+--                       JOIN film f ON f.film_id = inventory.film_id
+--              GROUP BY f.film_id
+--          )
+-- )
+-- ORDER BY rental_count;
+--
+-- WITH film_rentals AS (
+--     SELECT f.film_id, title, COUNT(rental_id) AS rental_count
+--     FROM inventory
+--              JOIN rental ON rental.inventory_id = inventory.inventory_id
+--              JOIN film f ON f.film_id = inventory.film_id
+--     GROUP BY f.film_id
+-- )
+-- SELECT film_id, title, rental_count
+-- FROM film_rentals
+-- WHERE rental_count < (
+--     SELECT AVG(rental_count)
+--     FROM film_rentals
+-- )
+-- ORDER BY rental_count;
+--
+-- with customer_rentals as(
+--     select customer_id, count(rental_id) AS rentals_per_customer
+--     from rental
+--     group by customer_id)
+--
+-- select max(rentals_per_customer)
+-- from customer_rentals;
+--
+-- WITH customer_spending AS(
+--     SELECT customer_id, sum(amount) as spent_per_customer
+--     FROM payment
+--     GROUP BY customer_id
+-- )
+--
+-- SELECT avg(spent_per_customer) AS avg_customer_spending
+-- FROM customer_spending
+-- WITH customer_payments AS (
+--     SELECT customer_id, count(payment_id) AS payment_count
+--     FROM payment
+--     GROUP BY customer_id
+-- )
+-- SELECT customer_id, payment_count
+-- FROM customer_payments
+-- WHERE payment_count > 30
+-- WITH customer_spending AS(
+--     SELECT customer_id, sum(amount) AS spent_per_customer
+--     FROM payment
+--     GROUP BY customer_id
+-- )
+-- SELECT customer_id, spent_per_customer
+-- FROM customer_spending
+-- WHERE spent_per_customer > 150
+-- WITH customer_spending AS(
+--     SELECT customer_id, sum(amount) as spent_per_customer
+--     FROM payment
+--     GROUP BY customer_id
+-- )
+-- SELECT customer_id, spent_per_customer
+-- FROM customer_spending
+-- WHERE spent_per_customer > (
+--     SELECT avg(spent_per_customer)
+--     FROM customer_spending
+--     )
+-- ORDER BY spent_per_customer;
+-- WITH customer_payments AS(
+--     SELECT customer_id, count(payment_id) as payment_count_per_customer
+--     FROM payment
+--     GROUP BY customer_id
+-- ),
+--      payment_statistics AS(
+--          SELECT avg(payment_count_per_customer) AS avg_payment_count
+--          FROM customer_payments
+--      )
+-- SELECT customer_id, payment_count_per_customer
+-- FROM customer_payments
+-- WHERE payment_count_per_customer > (
+--     SELECT avg_payment_count
+--     FROM payment_statistics
+--     );
+-- WITH customer_spending AS(
+--     SELECT customer_id, sum(amount) AS total_spent
+--     FROM payment
+--     GROUP BY customer_id
+-- ),
+--      customer_rentals AS(
+--          SELECT customer_id, count(rental_id) AS rental_count
+--          FROM rental
+--          GROUP BY customer_id
+--      )
+-- SELECT c.customer_id, c.first_name, c.last_name, COALESCE(total_spent, 0) AS total_spent, COALESCE(rental_count, 0) AS rental_count
+-- FROM customer c
+-- LEFT JOIN customer_rentals AS cr ON cr.customer_id = c.customer_id
+-- LEFT JOIN customer_spending AS cs ON cs.customer_id = c.customer_id
+-- order by rental_count;
