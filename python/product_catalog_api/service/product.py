@@ -2,22 +2,22 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from main import update_products
-from repositories.task import TaskRepository
-from schemas.task import ProductSchema, ProductCreate, ProductUpdate
+from repositories.product import ProductRepository
+from schemas.product import ProductSchema, ProductCreate, ProductUpdate
 
 
-class TaskService:
+class ProductService:
     def __init__(self, db: Session):
         self.db = db
-        self.task_repository = TaskRepository(db=db)
+        self.product_repository = ProductRepository(db=db)
 
-    def list_tasks(self) -> list[ProductSchema]:
-        products_orm = self.task_repository.get_all()
+    def list_products(self) -> list[ProductSchema]:
+        products_orm = self.product_repository.get_all()
         return [ProductSchema(id=product.id, title=product.title, price=product.price, in_stock=product.in_stock)
                 for product in products_orm]
 
-    def create_task(self, product: ProductCreate) -> ProductSchema:
-        new_product = self.task_repository.create(title=product.title, price=product.price)
+    def create_product(self, product: ProductCreate) -> ProductSchema:
+        new_product = self.product_repository.create(title=product.title, price=product.price)
 
         self.db.commit()
 
@@ -28,8 +28,8 @@ class TaskService:
             in_stock=new_product.in_stock
         )
 
-    def update_task(self, product_id: str, product: ProductUpdate) -> ProductSchema:
-        product_db = self.task_repository.get_by_id(product_id)
+    def update_product(self, product_id: str, product: ProductUpdate) -> ProductSchema:
+        product_db = self.product_repository.get_by_id(product_id)
 
         if product_db is None:
             raise HTTPException(status_code=404)

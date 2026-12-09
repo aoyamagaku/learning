@@ -6,9 +6,9 @@ from sqlalchemy.orm import Session
 from starlette import status
 
 from models.base import Base
-from models.task import ProductORM
+from models.product import ProductORM
 from db.session import engine
-from schemas.task import ProductSchema, ProductCreate, ProductUpdate
+from schemas.product import ProductSchema, ProductCreate, ProductUpdate
 from db.session import get_db
 
 @asynccontextmanager

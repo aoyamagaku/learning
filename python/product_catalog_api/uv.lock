@@ -43,7 +43,7 @@ wheels = [
 ]
 
 [[package]]
-name = "app"
+name = "product-catalog-api"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
